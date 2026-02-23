@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Eyoel Learning Website</title>
+<style>
+body{
+  font-family:"Times New Roman";
+  margin:0;
+  padding:40px;
+  background:linear-gradient(160deg,#0a2e4d,#186fae,#ffffff);
+  color:white;
+  text-align:center;
+  font-size:28px;
+}
+.page{
+  display:none;
+  padding:20px;
+}
+button{
+  padding:15px 25px;
+  font-size:24px;
+  margin:12px;
+  cursor:pointer;
+}
+.correct{
+  background:green;
+  color:white;
+}
+.wrong{
+  background:red;
+  color:white;
+}
+p{
+  line-height:1.6;
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO PAGE -->
+<div class="page" id="intro">
+  <h1>Welcome to Eyoel's Learning Website</h1>
+  <p>
+    This website is designed to help you learn important topics and test your knowledge with quizzes.
+    Read the information carefully before starting each quiz.
+    Each topic includes 10 questions to challenge your understanding.
+    Your final score will be calculated out of 50 points.
+    Learning can be fun, so try your best and enjoy exploring these subjects!
+  </p>
+  <button onclick="showPage('info1')">Start Learning</button>
+</div>
+
+<!-- TOPIC INFORMATION PAGES -->
+<div class="page" id="info1">
+  <h2>Topic 1: Solar System</h2>
+  <p>
+    The Solar System consists of the Sun and all objects that orbit it, including planets, moons, asteroids, and comets.
+    The Sun provides energy in the form of light and heat that makes life possible on Earth.
+    There are eight planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune.
+    Each planet has unique characteristics. For example, Jupiter is the largest, while Mercury is the closest to the Sun.
+    Some planets, like Saturn, have stunning rings, and many planets have moons.
+    Studying the Solar System helps scientists understand the origin and evolution of planets.
+  </p>
+  <button onclick="showPage('quiz1')">Start Quiz</button>
+</div>
+
+<div class="page" id="info2">
+  <h2>Topic 2: Animals</h2>
+  <p>
+    Animals are living organisms that can move, breathe, eat, and respond to their environment.
+    They include mammals, birds, reptiles, fish, and amphibians.
+    Some live on land, others in water, and some fly in the air.
+    Carnivores eat meat while herbivores eat plants, and omnivores eat both.
+    Animals play essential roles in ecosystems and food chains.
+    Learning about animals helps humans protect wildlife and maintain natural balance.
+  </p>
+  <button onclick="showPage('quiz2')">Start Quiz</button>
+</div>
+
+<div class="page" id="info3">
+  <h2>Topic 3: Geography</h2>
+  <p>
+    Geography is the study of Earth's features, environments, and locations.
+    It examines continents, oceans, mountains, rivers, deserts, and forests.
+    The Earth has seven continents and five major oceans.
+    Geography also studies population, climate, and natural resources.
+    Maps and globes help people understand the world's regions and countries.
+    Understanding geography helps humans make decisions about travel, trade, and conservation.
+  </p>
+  <button onclick="showPage('quiz3')">Start Quiz</button>
+</div>
+
+<div class="page" id="info4">
+  <h2>Topic 4: Inventions</h2>
+  <p>
+    Inventions are creations that solve problems and improve people's lives.
+    Famous inventors changed the world with their ideas and innovations.
+    The telephone allowed communication across long distances, and the airplane made global travel faster.
+    Electric light bulbs allowed humans to see at night.
+    Inventions continue to drive technology and society forward.
+    Studying inventions helps us appreciate creativity and innovation in history and modern life.
+  </p>
+  <button onclick="showPage('quiz4')">Start Quiz</button>
+</div>
+
+<div class="page" id="info5">
+  <h2>Topic 5: Science Basics</h2>
+  <p>
+    Science is the study of the natural world through observation, experimentation, and reasoning.
+    Physics explores energy, motion, and forces.
+    Biology focuses on living organisms and how they grow and interact.
+    Chemistry studies substances, reactions, and compounds.
+    Scientific discoveries improve medicine, technology, and daily life.
+    Learning science helps people understand the universe and make informed decisions.
+  </p>
+  <button onclick="showPage('quiz5')">Start Quiz</button>
+</div>
+
+<!-- QUIZ PAGES -->
+<div class="page" id="quiz1">
+  <h2>Solar System Quiz</h2>
+  <div id="q1"></div>
+  <button onclick="finishTopic('info2')">Finish Quiz</button>
+</div>
+
+<div class="page" id="quiz2">
+  <h2>Animals Quiz</h2>
+  <div id="q2"></div>
+  <button onclick="finishTopic('info3')">Finish Quiz</button>
+</div>
+
+<div class="page" id="quiz3">
+  <h2>Geography Quiz</h2>
+  <div id="q3"></div>
+  <button onclick="finishTopic('info4')">Finish Quiz</button>
+</div>
+
+<div class="page" id="quiz4">
+  <h2>Inventions Quiz</h2>
+  <div id="q4"></div>
+  <button onclick="finishTopic('info5')">Finish Quiz</button>
+</div>
+
+<div class="page" id="quiz5">
+  <h2>Science Quiz</h2>
+  <div id="q5"></div>
+  <button onclick="showCertificate()">Finish Quiz</button>
+</div>
+
+<script>
+let score=0;
+const quizzes={
+1:[
+["Which star gives Earth light?",["Sun","Mars","Moon"],0],
+["Which planet is called the Red Planet?",["Earth","Mars","Venus"],1],
+["Largest planet in the Solar System?",["Saturn","Earth","Jupiter"],2],
+["Which planet has rings?",["Saturn","Earth","Mars"],0],
+["Closest planet to the Sun?",["Mercury","Venus","Earth"],0],
+["Which planet is known as Earth’s twin?",["Venus","Mars","Mercury"],0],
+["Planet after Mars?",["Jupiter","Saturn","Earth"],0],
+["Largest dwarf planet?",["Pluto","Ceres","Eris"],0],
+["Which planet has the Great Red Spot?",["Jupiter","Mars","Neptune"],0],
+["What path do planets follow?",["Orbit","Line","Curve"],0]
+],
+2:[
+["Fastest land animal?",["Lion","Cheetah","Horse"],1],
+["Largest animal?",["Blue Whale","Elephant","Shark"],0],
+["Animal that flies?",["Eagle","Lion","Horse"],0],
+["Largest land animal?",["Elephant","Cow","Horse"],0],
+["Animal with long neck?",["Giraffe","Tiger","Dog"],0],
+["Black and white bear?",["Panda","Lion","Tiger"],0],
+["Animal that hops?",["Kangaroo","Elephant","Frog"],0],
+["Animal with shell?",["Turtle","Dog","Cat"],0],
+["Ocean predator?",["Shark","Whale","Dolphin"],0],
+["King of Jungle?",["Lion","Tiger","Elephant"],0]
+],
+3:[
+["Largest continent?",["Asia","Europe","Africa"],0],
+["Largest ocean?",["Pacific","Atlantic","Indian"],0],
+["Tallest mountain?",["Everest","Alps","K2"],0],
+["Coldest continent?",["Antarctica","Asia","Africa"],0],
+["River in Egypt?",["Nile","Amazon","Yangtze"],0],
+["Desert in Africa?",["Sahara","Gobi","Kalahari"],0],
+["Country with most population?",["China","India","USA"],0],
+["Continent Ethiopia is in?",["Africa","Asia","Europe"],0],
+["Map study is called?",["Cartography","Geography","Geology"],0],
+["Ocean near east Africa?",["Indian","Atlantic","Pacific"],0]
+],
+4:[
+["Who invented the telephone?",["Alexander Graham Bell","Edison","Tesla"],0],
+["Who invented the light bulb?",["Thomas Edison","Newton","Darwin"],0],
+["Who invented the airplane?",["Wright Brothers","Bell","Ford"],0],
+["Device for long distance communication?",["Telephone","Hammer","Wheel"],0],
+["Vehicle used for travel?",["Car","Chair","Plane"],2],
+["Inventor of radio?",["Tesla","Marconi","Edison"],1],
+["Used to see stars?",["Telescope","Microscope","Binoculars"],0],
+["Which helps us listen music?",["Radio","TV","Lamp"],0],
+["First powered flight year?",["1903","1890","1910"],0],
+["Electric battery inventor?",["Volta","Edison","Newton"],0]
+],
+5:[
+["Gas humans breathe?",["Oxygen","Carbon","Hydrogen"],0],
+["Center of solar system?",["Sun","Moon","Mars"],0],
+["Science of living things?",["Biology","Physics","Math"],0],
+["Force pulling objects down?",["Gravity","Wind","Heat"],0],
+["Water freezes at?",["0°C","100°C","50°C"],0],
+["Planet we live on?",["Earth","Mars","Venus"],0],
+["Strongest muscle?",["Jaw","Heart","Leg"],0],
+["Body control center?",["Brain","Heart","Lungs"],0],
+["Largest organ?",["Skin","Liver","Heart"],0],
+["Food digestion starts in?",["Mouth","Stomach","Intestine"],0]
+]
+};
+
+function buildQuiz(container,topicNum){
+  let letters=["A","B","C"];
+  quizzes[topicNum].forEach((q,i)=>{
+    let p=document.createElement("p");
+    p.innerText=(i+1)+". "+q[0];
+    container.appendChild(p);
+    let answered=false;
+    q[1].forEach((choice,index)=>{
+      let btn=document.createElement("button");
+      btn.innerText=letters[index]+". "+choice;
+      btn.onclick=function(){
+        if(answered) return;
+        answered=true;
+        btn.style.fontWeight="bold";
+        btn.style.color="black";
+        if(index===q[2]){
+          btn.classList.add("correct");
+          score++;
+        }else{
+          btn.classList.add("wrong");
+          container.querySelectorAll("button").forEach(b=>{
+            if(b.innerText.endsWith(q[1][q[2]])){
+              b.classList.add("correct");
+            }
+          });
+        }
+      }
+      container.appendChild(btn);
+    });
+  });
+}
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+
+function finishTopic(next){
+  if(next) showPage(next);
+}
+
+function showCertificate(){
+  document.body.innerHTML="";
+  let div=document.createElement("div");
+  div.style.height="100vh";
+  div.style.display="flex";
+  div.style.flexDirection="column";
+  div.style.justifyContent="center";
+  div.style.alignItems="center";
+  div.style.background="linear-gradient(160deg,#0a2e4d,#186fae,#ffffff)";
+  div.innerHTML="<h1>Final Results</h1><h2>Your Score: "+score+" / 50</h2>";
+  let msg=document.createElement("p");
+  msg.style.fontSize="28px";
+  if(score>=25){
+    msg.innerText="Excellent! You answered many questions correctly. Great job!";
+  }else{
+    msg.innerText="Good effort! There is room for improvement. Keep learning!";
+  }
+  div.appendChild(msg);
+  document.body.appendChild(div);
+}
+
+// Build all quizzes
+buildQuiz(document.getElementById("q1"),1);
+buildQuiz(document.getElementById("q2"),2);
+buildQuiz(document.getElementById("q3"),3);
+buildQuiz(document.getElementById("q4"),4);
+buildQuiz(document.getElementById("q5"),5);
+
+// Show intro first
+showPage("intro");
+</script>
+</body>
+</html>
